@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-Syncs skills from this repository to local Antigravity and/or Codex skill folders.
+Syncs skills from this repository to local Antigravity, Codex, and/or Devin skill folders.
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet("all", "antigravity", "codex")]
+    [ValidateSet("all", "antigravity", "codex", "devin")]
     [string]$Target = "all",
     [switch]$DryRun
 )
@@ -33,6 +33,11 @@ if ($Target -in @("all", "antigravity")) {
             $targets.Add($cfgSkills)
         }
     }
+}
+
+if ($Target -in @("all", "devin")) {
+    # Devin CLI / Devin Desktop (Devin Local) global skills directory on Windows.
+    $targets.Add((Join-Path $env:APPDATA "devin\skills"))
 }
 
 if ($targets.Count -eq 0) {

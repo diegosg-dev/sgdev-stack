@@ -11,6 +11,7 @@ Personal repository for storing, organizing, and developing Agent Skills (`SKILL
 | [`agents-md-architect`](skills/agents-md-architect/SKILL.md) | Generate and audit concise `AGENTS.md` / `CLAUDE.md` guardrail files for repositories. |
 | [`council`](skills/council/SKILL.md) | Run a four-provider high-reasoning review/feedback council (`council`). |
 | [`feature-spec-writer`](skills/feature-spec-writer/SKILL.md) | Turn rough ideas into scoped, single-PR engineering prompts for coding agents. |
+| [`fix-devin-feedback`](skills/fix-devin-feedback/SKILL.md) | After a PR is opened or pushed, wait for the "Devin check" comment, fix every listed item plus unresolved Devin Review findings, push to the same branch, and repeat until it reports "Safe to merge". |
 | [`glm-swarm`](skills/glm-swarm/SKILL.md) | Coordinate a parallel fleet of Mistral Vibe GLM-5.3 workers via `delegate_task`. |
 | [`session-reflector`](skills/session-reflector/SKILL.md) | Distill completed sessions into reusable skill updates or new skills. |
 | [`t3-code-git-workflow`](skills/t3-code-git-workflow/SKILL.md) | Practical Git, worktree, and GitHub PR workflow guide for solo builders in T3 Code. |
@@ -25,7 +26,7 @@ sgdev-stack/
 ├── assets/                    # Repo icon and branding
 ├── scripts/
 │   ├── validate-skills.ps1    # Validates SKILL.md frontmatter & naming conventions
-│   └── sync-skills.ps1        # Syncs skills/ to local Antigravity & Codex directories
+│   └── sync-skills.ps1        # Syncs skills/ to local Antigravity, Codex & Devin directories
 └── skills/
     └── <skill-name>/
         ├── SKILL.md           # Required skill definition (YAML frontmatter + instructions)
@@ -46,7 +47,7 @@ powershell -ExecutionPolicy Bypass -File scripts/validate-skills.ps1
 
 ## Syncing Locally
 
-Preview or sync skills to your local Antigravity and Codex skill directories:
+Preview or sync skills to your local Antigravity, Codex, and Devin skill directories:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/sync-skills.ps1 -DryRun
