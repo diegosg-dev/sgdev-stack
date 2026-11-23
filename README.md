@@ -13,6 +13,7 @@ Personal repository for storing, organizing, and developing Agent Skills (`SKILL
 | [`feature-spec-writer`](skills/feature-spec-writer/SKILL.md) | Turn rough ideas into scoped, single-PR engineering prompts for coding agents. |
 | [`fix-devin-feedback`](skills/fix-devin-feedback/SKILL.md) | After a PR is opened or pushed, wait for the "Devin check" comment, fix every listed item plus unresolved Devin Review findings, push to the same branch, and repeat until it reports "Safe to merge". |
 | [`glm-swarm`](skills/glm-swarm/SKILL.md) | Coordinate a parallel fleet of Mistral Vibe GLM-5.3 workers via `delegate_task`. |
+| [`pr-writer`](skills/pr-writer/SKILL.md) | Write high-signal Pull Requests with subagent attribution and immediate Before & After comparisons for UI changes. |
 | [`session-reflector`](skills/session-reflector/SKILL.md) | Distill completed sessions into reusable skill updates or new skills. |
 | [`t3-code-git-workflow`](skills/t3-code-git-workflow/SKILL.md) | Practical Git, worktree, and GitHub PR workflow guide for solo builders in T3 Code. |
 
