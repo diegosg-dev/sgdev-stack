@@ -6,6 +6,8 @@ Syncs skills from this repository to local Antigravity, Codex, and/or Devin skil
 param(
     [ValidateSet("all", "antigravity", "codex", "devin")]
     [string]$Target = "all",
+    [ValidateSet("all", "engineering", "youtube")]
+    [string]$Stack = "all",
     [switch]$DryRun
 )
 
@@ -45,7 +47,41 @@ if ($targets.Count -eq 0) {
     exit 0
 }
 
-$skillDirs = Get-ChildItem -Path $skillsRoot -Directory | Sort-Object Name
+$skillEntries = [System.Collections.Generic.List[object]]::new()
+
+if ($Stack -eq "all") {
+    $topDirs = Get-ChildItem -Path $skillsRoot -Directory | Sort-Object Name
+    foreach ($topDir in $topDirs) {
+        if (Test-Path (Join-Path $topDir.FullName "SKILL.md")) {
+            $skillEntries.Add([pscustomobject]@{
+                Name        = $topDir.Name
+                DisplayName = $topDir.Name
+                FullName    = $topDir.FullName
+            })
+        } else {
+            Get-ChildItem -Path $topDir.FullName -Directory | Sort-Object Name | ForEach-Object {
+                $skillEntries.Add([pscustomobject]@{
+                    Name        = $_.Name
+                    DisplayName = "$($topDir.Name)/$($_.Name)"
+                    FullName    = $_.FullName
+                })
+            }
+        }
+    }
+} else {
+    $stackRoot = Join-Path $skillsRoot $Stack
+    if (-not (Test-Path $stackRoot)) {
+        Write-Error "Stack directory not found: $stackRoot"
+        exit 1
+    }
+    Get-ChildItem -Path $stackRoot -Directory | Sort-Object Name | ForEach-Object {
+        $skillEntries.Add([pscustomobject]@{
+            Name        = $_.Name
+            DisplayName = "$Stack/$($_.Name)"
+            FullName    = $_.FullName
+        })
+    }
+}
 
 foreach ($destRoot in $targets) {
     Write-Host "Target: $destRoot" -ForegroundColor Cyan
@@ -53,16 +89,16 @@ foreach ($destRoot in $targets) {
         New-Item -ItemType Directory -Force -Path $destRoot | Out-Null
     }
 
-    foreach ($skill in $skillDirs) {
+    foreach ($skill in $skillEntries) {
         $destSkill = Join-Path $destRoot $skill.Name
         if ($DryRun) {
-            Write-Host "  [DryRun] Would sync $($skill.Name) -> $destSkill"
+            Write-Host "  [DryRun] Would sync $($skill.DisplayName) -> $destSkill"
         } else {
             if (Test-Path $destSkill) {
                 Remove-Item -Path $destSkill -Recurse -Force
             }
             Copy-Item -Path $skill.FullName -Destination $destSkill -Recurse -Force
-            Write-Host "  Synced $($skill.Name)" -ForegroundColor Green
+            Write-Host "  Synced $($skill.DisplayName) -> $($skill.Name)" -ForegroundColor Green
         }
     }
 }

@@ -6,16 +6,16 @@
 
 ## Directory Map
 
-- `skills/<skill-name>/SKILL.md` — Individual skill definitions (one folder per skill, `kebab-case` name matching `name:` in frontmatter).
-- `skills/<skill-name>/scripts/` — Optional executable helpers for a skill.
-- `skills/<skill-name>/references/` — Optional deep-dive docs loaded on demand.
-- `skills/<skill-name>/examples/` — Optional reference templates or patterns.
-- `scripts/` — Repository-level validation and local sync scripts (`validate-skills.ps1`, `sync-skills.ps1`).
+- `skills/<stack>/<skill-name>/SKILL.md` — Individual skill definitions grouped by stack (`engineering` or `youtube`), one `kebab-case` folder per skill matching `name:` in frontmatter.
+- `skills/<stack>/<skill-name>/scripts/` — Optional executable helpers for a skill.
+- `skills/<stack>/<skill-name>/references/` — Optional deep-dive docs loaded on demand.
+- `skills/<stack>/<skill-name>/examples/` — Optional reference templates or patterns.
+- `scripts/` — Repository-level validation and local sync scripts (`validate-skills.ps1`, `sync-skills.ps1`, which flattens stacks when syncing).
 - `assets/` — Repository branding assets (do not modify unless asked).
 
 ## Skill Authoring Rules
 
-- Every skill must live at `skills/<skill-name>/SKILL.md` with valid YAML frontmatter containing `name` (exact match to `<skill-name>`, `kebab-case`) and `description` (clear summary + trigger phrases/when to use).
+- Every skill must live at `skills/<stack>/<skill-name>/SKILL.md` (with `<stack>` in `engineering` or `youtube`) with valid YAML frontmatter containing `name` (exact match to `<skill-name>`, `kebab-case`, unique across stacks) and `description` (clear summary + trigger phrases/when to use).
 - Keep `SKILL.md` concise and actionable; move lengthy reference material or templates into `references/` or `examples/`.
 - Never hardcode machine-specific absolute paths (e.g., `C:\Users\...`), API keys, tokens, or raw session transcripts inside skills.
 
