@@ -14,6 +14,7 @@ Personal repository for storing, organizing, and developing Agent Skills (`SKILL
 | [`design-taste-frontend`](skills/design-taste-frontend/SKILL.md) | TasteSkill: opinionated direction for company websites — real photographs, one section per screen, quiet micro-interactions, browser-checked finish gate. Use when a page looks generic or "AI-made". |
 | [`emil-design-eng`](skills/emil-design-eng/SKILL.md) | Emil Kowalski's design-engineering philosophy for UI polish, component interactions, and animation decisions. Use when reviewing press/hover states, popovers, tooltips, or transitions. |
 | [`feature-spec-writer`](skills/feature-spec-writer/SKILL.md) | Turn rough ideas into scoped, single-PR engineering prompts for coding agents. |
+| [`gemini-frontend-design`](skills/gemini-frontend-design/SKILL.md) | Google Gemini's own frontend design skill: tailored visual direction, format-matched opening screens, art-directed imagery, calibrated motion, and a pre-delivery visual critique. Use when creating or redesigning web interfaces. |
 | [`glm-swarm`](skills/glm-swarm/SKILL.md) | Coordinate a parallel fleet of Mistral Vibe GLM-5.3 workers via `delegate_task`. |
 | [`session-reflector`](skills/session-reflector/SKILL.md) | Distill completed sessions into reusable skill updates or new skills. |
 | [`t3-code-git-workflow`](skills/t3-code-git-workflow/SKILL.md) | Practical Git, worktree, and GitHub PR workflow guide for solo builders in T3 Code. |
