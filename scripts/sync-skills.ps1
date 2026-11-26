@@ -1,10 +1,10 @@
 <#
 .SYNOPSIS
-Syncs skills from this repository to local Antigravity and/or Codex skill folders.
+Syncs skills from this repository to local Antigravity and/or Mistral (~/.agents/skills) skill folders.
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet("all", "antigravity", "codex")]
+    [ValidateSet("all", "antigravity", "mistral")]
     [string]$Target = "all",
     [switch]$DryRun
 )
@@ -13,6 +13,7 @@ $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $skillsRoot = Join-Path $repoRoot "skills"
+$homeDir = if ($env:USERPROFILE) { $env:USERPROFILE } else { $env:HOME }
 
 if (-not (Test-Path $skillsRoot)) {
     Write-Error "Skills directory not found: $skillsRoot"
@@ -21,15 +22,15 @@ if (-not (Test-Path $skillsRoot)) {
 
 $targets = [System.Collections.Generic.List[string]]::new()
 
-if ($Target -in @("all", "codex")) {
-    $targets.Add((Join-Path $env:USERPROFILE ".codex\skills"))
+if ($Target -in @("all", "mistral")) {
+    $targets.Add((Join-Path $homeDir ".agents/skills"))
 }
 
 if ($Target -in @("all", "antigravity")) {
-    $agRoot = Join-Path $env:USERPROFILE ".t3\userdata\providers\antigravity"
+    $agRoot = Join-Path $homeDir ".t3/userdata/providers/antigravity"
     if (Test-Path $agRoot) {
         Get-ChildItem -Path $agRoot -Directory | ForEach-Object {
-            $cfgSkills = Join-Path $_.FullName "config\skills"
+            $cfgSkills = Join-Path $_.FullName "config/skills"
             $targets.Add($cfgSkills)
         }
     }
