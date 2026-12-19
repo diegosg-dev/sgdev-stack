@@ -11,9 +11,9 @@ Personal repository for storing, organizing, and developing Agent Skills (`SKILL
 | Skill | Purpose |
 | --- | --- |
 | [`agents-md-architect`](skills/engineering/agents-md-architect/SKILL.md) | Generate and audit concise `AGENTS.md` / `CLAUDE.md` guardrail files for repositories. |
+| [`babysit-pr`](skills/engineering/babysit-pr/SKILL.md) | Monitor a PR through CI, Devin Review / "Devin check" verdicts, CodeRabbit advisory feedback, and review threads, fixing issues until ready to merge. |
 | [`explain-pr`](skills/engineering/explain-pr/SKILL.md) | Explain a PR, diff, or completed feature in plain English with mental models, risks, a 2-minute check, and one engineering concept learned. |
 | [`feature-spec-writer`](skills/engineering/feature-spec-writer/SKILL.md) | Turn rough ideas into scoped, single-PR engineering prompts for coding agents. |
-| [`fix-devin-feedback`](skills/engineering/fix-devin-feedback/SKILL.md) | After a PR is opened or pushed, wait for the "Devin check" comment, fix every listed item plus unresolved Devin Review findings, push to the same branch, and repeat until it reports "Safe to merge". |
 | [`glm-swarm`](skills/engineering/glm-swarm/SKILL.md) | Coordinate a parallel fleet of Mistral Vibe GLM-5.3 workers via `delegate_task`. |
 | [`session-reflector`](skills/engineering/session-reflector/SKILL.md) | Distill completed sessions into reusable skill updates or new skills. |
 
