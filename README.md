@@ -21,6 +21,7 @@ Personal repository for storing, organizing, and developing Agent Skills (`SKILL
 
 | Skill | Purpose |
 | --- | --- |
+| [`blender-product-promo`](skills/youtube/blender-product-promo/SKILL.md) | Build a beat-synced 3D product promo video with Blender, real animated app UI, synthesized audio, and FFmpeg, starting from a fast low-res sketch. |
 | [`council`](skills/youtube/council/SKILL.md) | Run a four-provider high-reasoning review/feedback council (`council`). |
 | [`reframe`](skills/youtube/reframe/SKILL.md) | Teach expert domain terms and cross-field analogies, then rewrite a problem description using them (`/reframe`). |
 | [`sharpen`](skills/youtube/sharpen/SKILL.md) | Make a task deeper rather than bigger, then rewrite the prompt with expert rigor and external checks (`/sharpen`). |
